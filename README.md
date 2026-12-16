@@ -33,7 +33,11 @@ Starting from the sech ansatz at $\zeta=6$ and integrating for 60 time units rel
 | $\pi^2f^2/8$ | 3.70 | 4.93 | 7.40 | 9.87 | 12.34 |
 | simulated loss detuning | 3.84 | 5.06 | 7.53 | 9.99 | 12.45 |
 
-Each run starts from one soliton at $0.75\,\zeta_{max}$ and raises $\zeta$ at 0.02 per time unit until the soliton disappears. All five stayed single solitons until they decayed. The simulated edge lies 1–4% above the asymptotic formula, and the gap shrinks as the pump grows (3.7% at $f^2=3$, 0.9% at $f^2=10$). That is the expected direction, because $\pi^2f^2/8$ is derived in the large-detuning limit. Part of the remaining offset is lag from the finite sweep rate.
+The table uses a sweep rate of 0.02 and starts at 75% of the predicted edge $\pi^2 f^2/8$. To isolate the effect of sweep rate, we repeated the scan at $r=0.08, 0.04, 0.02, 0.01$ from 90% of that edge and recorded the last detuning with a detectable pulse. Near a saddle-node, recovery slows down, so the field can linger near the vanished steady state while detuning keeps rising. The [slow-passage model](https://pmc.ncbi.nlm.nih.gov/articles/PMC6836434/) predicts a delay proportional to $r^{-1/3}$ in time, hence $r^{2/3}$ in detuning.
+
+![Last detected pulse versus sweep rate and its two-thirds power, extrapolated to zero for two pump powers](figures/sweep_rate.png)
+
+At $f^2=3$, fitting a line in $r^{2/3}$ reduces the RMS residual from 0.0102 to 0.0009 and moves the zero-rate intercept from 3.760 to 3.695, close to the predicted 3.701. At $f^2=8$, the fits are nearly tied (0.0052 vs 0.0049), and their intercepts of 9.910 and 9.844 straddle the prediction of 9.870. Both scans suggest that finite sweep rate accounts for most of the excess at $r=0.02$, weakening the case for attributing it mainly to the large-detuning approximation. Four rates and a pulse detector sampled every $0.2r$ in detuning leave the small static offset uncertain, especially at higher power.
 
 ### 4. Dispersive wave from third-order dispersion
 
@@ -58,7 +62,8 @@ Leaving out the soliton recoil puts the prediction six modes off. With the recoi
 
 ```
 microcomb/lle.py          LLE integrator (Strang split-step, exact linear+pump step), batch runs, helpers
-experiments/run_all.py    all four experiments, figures, results/summary.json (~2 min on a laptop)
+experiments/sweep_rate.py sweep-rate fits and zero-rate extrapolations (section 3)
+experiments/run_all.py    original four experiments, figures, results/summary.json (~2 min on a laptop)
 tests/test_lle.py         flat steady state vs the cubic, cavity decay, 2nd-order convergence, soliton stability
 ```
 
@@ -66,6 +71,7 @@ tests/test_lle.py         flat steady state vs the cubic, cavity decay, 2nd-orde
 pip install -r requirements.txt
 python -m pytest -q
 python experiments/run_all.py
+python experiments/sweep_rate.py
 ```
 
 The linear step, including the CW pump, is solved exactly per mode: $a_0\leftarrow a_0e^{Lh}+f(e^{Lh}-1)/L$. The Kerr step is solved exactly in the angle domain. Combining them as half-linear / nonlinear / half-linear gives second-order accuracy, which `test_second_order_convergence` checks: halving the step cuts the error by 3–5×. Independent runs are stacked along a batch axis, so the twelve scans advance together in a single FFT call.
