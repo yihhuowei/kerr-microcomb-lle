@@ -35,3 +35,13 @@ def test_single_soliton_is_stable():
     m = LLE(n_modes=256, d2=0.04, f2=8.0)
     psi, _, _ = m.evolve(m.soliton_ansatz(6.0), lambda t: 6.0, 30.0)
     assert count_pulses(psi) == 1
+
+
+def test_stationary_soliton_energy_balance():
+    model = LLE(f2=8.0)
+    for zeta in (6.0, 8.0):
+        psi, _, _ = model.evolve(model.soliton_ansatz(zeta), lambda t: zeta, 40.0)
+        assert count_pulses(psi) == 1
+        loss = np.mean(np.abs(psi) ** 2)
+        drive = model.f * psi.real.mean()
+        assert abs(loss - drive) / loss < 1e-4

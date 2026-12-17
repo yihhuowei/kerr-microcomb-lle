@@ -39,6 +39,10 @@ The table uses a sweep rate of 0.02 and starts at 75% of the predicted edge $\pi
 
 At $f^2=3$, fitting a line in $r^{2/3}$ reduces the RMS residual from 0.0102 to 0.0009 and moves the zero-rate intercept from 3.760 to 3.695, close to the predicted 3.701. At $f^2=8$, the fits are nearly tied (0.0052 vs 0.0049), and their intercepts of 9.910 and 9.844 straddle the prediction of 9.870. Both scans suggest that finite sweep rate accounts for most of the excess at $r=0.02$, weakening the case for attributing it mainly to the large-detuning approximation. Four rates and a pulse detector sampled every $0.2r$ in detuning leave the small static offset uncertain, especially at higher power.
 
+At fixed $f^2=8$, the relative mismatch between $\langle |\psi|^2\rangle$ and $f\,\mathrm{Re}\langle\psi\rangle$ at $t=40$ is below $10^{-4}$ for $\zeta=6,8$. At $\zeta=5$ it is 3.56%. The peak power continues to oscillate with decreasing amplitude over the next 20 time units, so this snapshot cannot be treated as stationary.
+
+![Peak power oscillating with slowly decreasing amplitude from t = 40 to 60 at detuning 5](figures/breathing.png)
+
 ### 4. Dispersive wave from third-order dispersion
 
 ![dw](figures/existence_and_dispersive_wave.png)
@@ -63,8 +67,9 @@ Leaving out the soliton recoil puts the prediction six modes off. With the recoi
 ```
 microcomb/lle.py          LLE integrator (Strang split-step, exact linear+pump step), batch runs, helpers
 experiments/sweep_rate.py sweep-rate fits and zero-rate extrapolations (section 3)
+experiments/energy_balance.py  steady-state balance, peak phases and breathing (section 3)
 experiments/run_all.py    original four experiments, figures, results/summary.json (~2 min on a laptop)
-tests/test_lle.py         flat steady state vs the cubic, cavity decay, 2nd-order convergence, soliton stability
+tests/test_lle.py         flat steady state vs the cubic, cavity decay, 2nd-order convergence, soliton stability and energy balance
 ```
 
 ```bash
@@ -72,6 +77,7 @@ pip install -r requirements.txt
 python -m pytest -q
 python experiments/run_all.py
 python experiments/sweep_rate.py
+python experiments/energy_balance.py
 ```
 
 The linear step, including the CW pump, is solved exactly per mode: $a_0\leftarrow a_0e^{Lh}+f(e^{Lh}-1)/L$. The Kerr step is solved exactly in the angle domain. Combining them as half-linear / nonlinear / half-linear gives second-order accuracy, which `test_second_order_convergence` checks: halving the step cuts the error by 3–5×. Independent runs are stacked along a batch axis, so the twelve scans advance together in a single FFT call.
