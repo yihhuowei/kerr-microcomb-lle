@@ -1,4 +1,4 @@
-"""Compare steady soliton phases with the sech prediction and track breathing."""
+"""Compare steady soliton phases with the sech prediction and track damped oscillations."""
 import sys
 from pathlib import Path
 
@@ -25,7 +25,7 @@ def main():
         row = f"{zeta:4.1f}   {loss:.6f}   {drive:.6f}   {error:.3e}"
         if zeta == 5.0:
             print(row)
-            plot_breathing(model, psi, zeta)
+            plot_transient(model, psi, zeta)
             continue
         peak = np.angle(psi[np.argmax(np.abs(psi))], deg=True)
         # The sech pulse loses 4 sqrt(d2*zeta) and gains pi*f*sqrt(2*d2)*cos(phi).
@@ -33,7 +33,7 @@ def main():
         print(f"{row}    {peak:7.3f}°     {phase:7.3f}°    {peak-phase:+7.3f}°")
 
 
-def plot_breathing(model, psi, zeta):
+def plot_transient(model, psi, zeta):
     times, peaks = [], []
 
     def record(t, field):
@@ -44,10 +44,10 @@ def plot_breathing(model, psi, zeta):
     fig, ax = plt.subplots(figsize=(8, 3.2), layout="constrained")
     ax.plot(times, peaks, color="#126885", lw=1.6)
     ax.set(xlim=(40, 60), xlabel="Normalized time $t$", ylabel=r"Peak power $\max_\theta |\psi|^2$",
-           title=r"Breathing at fixed detuning  ($\zeta=5$, $f^2=8$)")
+           title=r"Damped oscillations at fixed detuning  ($\zeta=5$, $f^2=8$)")
     ax.grid(alpha=0.2)
     ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(ROOT / "figures" / "breathing.png", dpi=180)
+    fig.savefig(ROOT / "figures" / "transient.png", dpi=180)
     plt.close(fig)
 
 

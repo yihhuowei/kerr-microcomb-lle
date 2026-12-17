@@ -41,7 +41,7 @@ At $f^2=3$, fitting a line in $r^{2/3}$ reduces the RMS residual from 0.0102 to 
 
 At fixed $f^2=8$, the relative mismatch between $\langle |\psi|^2\rangle$ and $f\,\mathrm{Re}\langle\psi\rangle$ at $t=40$ is below $10^{-4}$ for $\zeta=6,8$. At $\zeta=5$ it is 3.56%. The peak power continues to oscillate with decreasing amplitude over the next 20 time units, so this snapshot cannot be treated as stationary.
 
-![Peak power oscillating with slowly decreasing amplitude from t = 40 to 60 at detuning 5](figures/breathing.png)
+![Peak power oscillating with slowly decreasing amplitude from t = 40 to 60 at detuning 5](figures/transient.png)
 
 ### 4. Dispersive wave from third-order dispersion
 
@@ -67,7 +67,7 @@ Leaving out the soliton recoil puts the prediction six modes off. With the recoi
 ```
 microcomb/lle.py          LLE integrator (Strang split-step, exact linear+pump step), batch runs, helpers
 experiments/sweep_rate.py sweep-rate fits and zero-rate extrapolations (section 3)
-experiments/energy_balance.py  steady-state balance, peak phases and breathing (section 3)
+experiments/energy_balance.py  steady-state balance, peak phases and damped oscillations (section 3)
 experiments/run_all.py    original four experiments, figures, results/summary.json (~2 min on a laptop)
 tests/test_lle.py         flat steady state vs the cubic, cavity decay, 2nd-order convergence, soliton stability and energy balance
 ```
