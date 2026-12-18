@@ -39,9 +39,9 @@ The table uses a sweep rate of 0.02 and starts at 75% of the predicted edge $\pi
 
 At $f^2=3$, fitting a line in $r^{2/3}$ reduces the RMS residual from 0.0102 to 0.0009 and moves the zero-rate intercept from 3.760 to 3.695, close to the predicted 3.701. At $f^2=8$, the fits are nearly tied (0.0052 vs 0.0049), and their intercepts of 9.910 and 9.844 straddle the prediction of 9.870. Both scans suggest that finite sweep rate accounts for most of the excess at $r=0.02$, weakening the case for attributing it mainly to the large-detuning approximation. Four rates and a pulse detector sampled every $0.2r$ in detuning leave the small static offset uncertain, especially at higher power.
 
-At fixed $f^2=8$, the relative mismatch between $\langle |\psi|^2\rangle$ and $f\,\mathrm{Re}\langle\psi\rangle$ at $t=40$ is below $10^{-4}$ for $\zeta=6,8$. At $\zeta=5$ it is 3.56%. The peak power continues to oscillate with decreasing amplitude over the next 20 time units, so this snapshot cannot be treated as stationary.
+At fixed $f^2=8$, the relative mismatch between $\langle |\psi|^2\rangle$ and $f\,\mathrm{Re}\langle\psi\rangle$ at $t=40$ is below $10^{-4}$ for $\zeta=6,8$. At $\zeta=5$ it is 3.56%. The field is still evolving at that instant. Running `python experiments/energy_balance.py` continues the trajectory to $t=200$ and prints the range of peak power in each 20-unit window. This range falls from 2.510 in the first window to 0.216 in the last, with successive ratios near 0.71 late in the run.
 
-![Peak power oscillating with slowly decreasing amplitude from t = 40 to 60 at detuning 5](figures/transient.png)
+![Peak power from t = 40 to 60 and decay of its peak-to-peak range through t = 200 at detuning 5](figures/transient.png)
 
 ### 4. Dispersive wave from third-order dispersion
 

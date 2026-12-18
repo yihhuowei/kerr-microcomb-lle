@@ -40,13 +40,23 @@ def plot_transient(model, psi, zeta):
         times.append(40 + t)
         peaks.append(np.max(np.abs(field) ** 2))
 
-    model.evolve(psi, lambda t: zeta, 20.0, record_every=5, callback=record)
-    fig, ax = plt.subplots(figsize=(8, 3.2), layout="constrained")
+    model.evolve(psi, lambda t: zeta, 160.0, record_every=5, callback=record)
+    # Uniform sampling gives eight consecutive 20-unit windows starting at t=40.
+    span = np.ptp(np.reshape(peaks, (8, -1)), axis=1)
+    ends = np.arange(60, 201, 20)
+    print("Window end:", ends)
+    print("Peak-to-peak power:", span)
+    print("Successive ratios:", span[1:] / span[:-1])
+
+    fig, (ax, decay) = plt.subplots(1, 2, figsize=(10, 3.5), layout="constrained")
+    fig.suptitle(r"Damped oscillations at fixed detuning  ($\zeta=5$, $f^2=8$)")
     ax.plot(times, peaks, color="#126885", lw=1.6)
-    ax.set(xlim=(40, 60), xlabel="Normalized time $t$", ylabel=r"Peak power $\max_\theta |\psi|^2$",
-           title=r"Damped oscillations at fixed detuning  ($\zeta=5$, $f^2=8$)")
-    ax.grid(alpha=0.2)
-    ax.spines[["top", "right"]].set_visible(False)
+    ax.set(xlim=(40, 60), xlabel="Normalized time $t$", ylabel=r"Peak power $\max_\theta |\psi|^2$")
+    decay.semilogy(ends, span, "o-", color="#af5124")
+    decay.set(xticks=ends, xlabel="End of 20-unit window", ylabel="Peak-to-peak power (log scale)")
+    for panel in (ax, decay):
+        panel.grid(alpha=0.2)
+        panel.spines[["top", "right"]].set_visible(False)
     fig.savefig(ROOT / "figures" / "transient.png", dpi=180)
     plt.close(fig)
 
