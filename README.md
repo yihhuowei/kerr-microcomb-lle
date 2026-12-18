@@ -1,5 +1,7 @@
 # Kerr soliton microcombs from the Lugiato–Lefever equation
 
+> **AI-assisted self-study reproduction.** Most of the code, figures and text here were written by AI coding assistants (Claude and Codex) as a learning exercise. It reproduces published results on a small scale and is not independent research.
+
 A from-scratch split-step solver for the normalized Lugiato–Lefever equation (LLE), used to reproduce three textbook features of dissipative Kerr soliton microcombs and to check each one against an analytic prediction:
 
 1. **Soliton steps** when the pump laser is tuned from blue to red across a resonance (Herr et al., Nat. Photon. 2014).
