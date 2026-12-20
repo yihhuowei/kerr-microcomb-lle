@@ -64,12 +64,23 @@ where $v$ is the soliton's drift velocity, the "recoil" caused by the asymmetric
 
 Leaving out the soliton recoil puts the prediction six modes off. With the recoil included, the prediction lands on the simulated peak.
 
+#### Varying third-order dispersion
+
+![Mode predictions and simulated peaks for four dispersion values](figures/dw_position.png)
+
+![Measured soliton drift and a proportional reference line](figures/dw_drift.png)
+
+At $d_2=0.04$, $\zeta=6$ and $f^2=8$, increasing $|d_3|$ from 0.0008 to 0.0020 moves the simulated peak from mode 57 to 30, while the drift correction is 4.76, 5.77, 5.68 and 5.72 modes in sweep order.
+For the no-drift root $\mu_0$, expanding the phase-matching equation to first order in $v$ gives $\Delta\mu \approx v\mu_0/D'_{int}(\mu_0) = |v|/(d_2+3\zeta/\mu_0^2)$, so the growing denominator partly offsets the increase in drift speed.
+This explains the similar shifts at the last three points only approximately, and the measured ratios $v/d_3$ (298, 286, 244, 225) rule out a single proportionality constant across the sweep.
+
 ## Code
 
 ```
 microcomb/lle.py          LLE integrator (Strang split-step, exact linear+pump step), batch runs, helpers
 experiments/sweep_rate.py sweep-rate fits and zero-rate extrapolations (section 3)
 experiments/energy_balance.py  steady-state balance, peak phases and damped oscillations (section 3)
+experiments/dw_vs_d3.py   dispersive-wave positions and soliton drift (section 4)
 experiments/run_all.py    original four experiments, figures, results/summary.json (~2 min on a laptop)
 tests/test_lle.py         flat steady state vs the cubic, cavity decay, 2nd-order convergence, soliton stability and energy balance
 ```
@@ -80,6 +91,7 @@ python -m pytest -q
 python experiments/run_all.py
 python experiments/sweep_rate.py
 python experiments/energy_balance.py
+python experiments/dw_vs_d3.py
 ```
 
 The linear step, including the CW pump, is solved exactly per mode: $a_0\leftarrow a_0e^{Lh}+f(e^{Lh}-1)/L$. The Kerr step is solved exactly in the angle domain. Combining them as half-linear / nonlinear / half-linear gives second-order accuracy, which `test_second_order_convergence` checks: halving the step cuts the error by 3–5×. Independent runs are stacked along a batch axis, so the twelve scans advance together in a single FFT call.
